@@ -2627,6 +2627,14 @@
       "value": "Turn off text chat so you neither send nor receive messages."
     },
     {
+      "key": "settings.chat.showOnMainMenu",
+      "value": "Show on Main Menu"
+    },
+    {
+      "key": "settings.chat.showOnMainMenu.tooltip",
+      "value": "Add a chat button to the main menu."
+    },
+    {
       "key": "settings.chat.message.tooltip",
       "value": "Type a message here to send it to everyone in the world."
     },
@@ -4373,6 +4381,10 @@
     {
       "key": "menu.provider.mute",
       "value": "Mute"
+    },
+    {
+      "key": "menu.provider.chat",
+      "value": "Chat"
     },
     {
       "key": "menu.provider.unmute",

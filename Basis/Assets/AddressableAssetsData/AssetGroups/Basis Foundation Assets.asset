@@ -495,6 +495,12 @@ MonoBehaviour:
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: b02e8631d9a5e664da4ee2203d286629
+    m_Address: Packages/com.basis.sdk/Textures/Runtime/chatbox.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: b3de0501e04fcf14589ed5bcdbe467b5
     m_Address: Packages/com.basis.sdk/Fonts/Inter_24pt-SemiBold.ttf
     m_ReadOnly: 0

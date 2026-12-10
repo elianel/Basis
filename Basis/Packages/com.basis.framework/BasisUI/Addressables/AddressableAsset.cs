@@ -47,6 +47,7 @@ namespace Basis.BasisUI
             public static string Microphone = "Packages/com.basis.sdk/Textures/Runtime/microphone-solid.png";
             public static string MicrophoneMute = "Packages/com.basis.sdk/Textures/Runtime/microphone-mute-solid.png";
             public static string People = "Packages/com.basis.sdk/Textures/Runtime/people-outline.png";
+            public static string Chatbox = "Packages/com.basis.sdk/Textures/Runtime/chatbox.png";
 
             // row-action icons (Library Instantiated tab)
             public static string Select = "Packages/com.basis.sdk/Textures/Runtime/scan-outline.png";

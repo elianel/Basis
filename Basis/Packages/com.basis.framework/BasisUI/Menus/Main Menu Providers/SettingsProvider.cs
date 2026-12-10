@@ -4448,6 +4448,11 @@ namespace Basis.BasisUI
                 toggleChatDisabled.Descriptor.SetTooltip(BasisLocalization.Get("settings.chat.disable.tooltip"));
                 toggleChatDisabled.AssignBinding(BasisSettingsDefaults.ChatDisabled);
 
+                PanelToggle toggleShowOnMainMenu = PanelToggle.CreateNewEntry(container);
+                toggleShowOnMainMenu.Descriptor.SetTitle(BasisLocalization.Get("settings.chat.showOnMainMenu"));
+                toggleShowOnMainMenu.Descriptor.SetTooltip(BasisLocalization.Get("settings.chat.showOnMainMenu.tooltip"));
+                toggleShowOnMainMenu.AssignBinding(BasisSettingsDefaults.ShowChatOnMainMenu);
+
                 chatTextField = PanelTextField.CreateNewEntry(container);
                 _chatTextField = chatTextField;
                 BasisNetworkModeration.OnLocalTextMutedByModeratorChanged -= OnChatLockChanged;
@@ -4696,6 +4701,7 @@ namespace Basis.BasisUI
             BasisSettingsDefaults.JoinNotifications.ResetToDefault();
             BasisSettingsDefaults.LeaveNotifications.ResetToDefault();
             BasisSettingsDefaults.ChatDisabled.ResetToDefault();
+            BasisSettingsDefaults.ShowChatOnMainMenu.ResetToDefault();
             BasisSettingsDefaults.ChatSize.ResetToDefault();
             BasisSettingsDefaults.ChatMessageDuration.ResetToDefault();
             SettingsProviderNamePlate.ResetNamePlateDefaults();

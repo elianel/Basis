@@ -12,41 +12,102 @@ namespace Basis.BasisUI
         public const string RequestWarningKey = "keyboard.request.warning";
         public const int MaxRequestLength = 4096;
         private object requestOwner;
+        private Action<string> requestValueChanged;
         private Action<string> requestSubmitted;
         private Action requestCancelled;
         private PanelTextField requestWarning;
         private TMP_InputField RequestField => DisplayField ? DisplayField._inputField : null;
         public static bool IsTextRequestOpen(object owner) => owner != null && HasInstance && Instance.requestOwner == owner;
         public static string TextRequestText(object owner) => IsTextRequestOpen(owner) && Instance.RequestField ? Instance.RequestField.text : null;
+
         public static bool OpenTextRequest(object owner, string asker, string prompt, string text, int characterLimit, TMP_InputField.ContentType contentType, Action<string> onSubmitted, Action onCancelled)
         {
-            if (owner == null) return false;
+            string shown = NoParse(string.IsNullOrWhiteSpace(asker) ? "?" : asker);
+            return OpenInput(
+                owner,
+                BasisLocalization.Get(RequestTitleKey, shown),
+                prompt,
+                text,
+                characterLimit,
+                contentType,
+                null,
+                onSubmitted,
+                onCancelled,
+                shown);
+        }
+
+        public static bool OpenInput(
+            object owner,
+            string title,
+            string prompt,
+            string text,
+            int characterLimit,
+            TMP_InputField.ContentType contentType,
+            Action<string> onValueChanged,
+            Action<string> onSubmitted,
+            Action onCancelled,
+            string warningAsker = null)
+        {
+            if (owner == null)
+            {
+                return false;
+            }
+
             BasisMenuVirtualKeyboardPanel panel = CreateNew(null, null);
-            if (!panel) return false;
+            if (!panel)
+            {
+                return false;
+            }
+
             panel.EndTextRequest(true, true);
             TMP_InputField field = panel.RequestField;
-            if (!field) return false;
+            if (!field)
+            {
+                return false;
+            }
+
             int limit = characterLimit > 0 ? Mathf.Min(characterLimit, MaxRequestLength) : MaxRequestLength;
             string start = text ?? string.Empty;
-            if (start.Length > limit) start = start.Substring(0, limit);
+            if (start.Length > limit)
+            {
+                start = start.Substring(0, limit);
+            }
+
             field.characterLimit = limit;
             field.contentType = contentType;
             field.readOnly = false;
             field.interactable = true;
             field.SetTextWithoutNotify(start);
             field.stringPosition = start.Length;
+            field.onValueChanged.AddListener(panel.HandleRequestFieldValueChanged);
             field.onSubmit.AddListener(panel.HandleRequestFieldSubmit);
-            if (panel.DisplayField._placeholderLabel) panel.DisplayField._placeholderLabel.text = string.IsNullOrWhiteSpace(prompt) ? BasisLocalization.Get(DisplayPlaceholderKey) : NoParse(prompt);
-            string shown = NoParse(string.IsNullOrWhiteSpace(asker) ? "?" : asker);
-            panel.Descriptor.SetTitle(BasisLocalization.Get(RequestTitleKey, shown));
-            panel.ShowRequestWarning(shown);
+
+            if (panel.DisplayField._placeholderLabel)
+            {
+                panel.DisplayField._placeholderLabel.text = string.IsNullOrWhiteSpace(prompt)
+                    ? BasisLocalization.Get(DisplayPlaceholderKey)
+                    : NoParse(prompt);
+            }
+
+            panel.Descriptor.SetTitle(string.IsNullOrWhiteSpace(title) ? Title : title);
+            if (!string.IsNullOrEmpty(warningAsker))
+            {
+                panel.ShowRequestWarning(warningAsker);
+            }
+
             panel.requestOwner = owner;
+            panel.requestValueChanged = onValueChanged;
             panel.requestSubmitted = onSubmitted;
             panel.requestCancelled = onCancelled;
             panel.InputField = null;
             panel.TMPInputField = field;
             panel.UpdateDisplay();
-            if (!BasisDeviceManagement.IsCurrentModeVR() && !BasisDeviceManagement.IsMobileHardware()) field.ActivateInputField();
+
+            if (!BasisDeviceManagement.IsCurrentModeVR() && !BasisDeviceManagement.IsMobileHardware())
+            {
+                field.ActivateInputField();
+            }
+
             return true;
         }
         public static void CloseTextRequest(object owner)
@@ -54,6 +115,14 @@ namespace Basis.BasisUI
             if (!IsTextRequestOpen(owner)) return;
             Instance.requestCancelled = null;
             Instance.ReleaseInstance();
+        }
+        private void HandleRequestFieldValueChanged(string text)
+        {
+            if (requestOwner == null || IsReleased)
+            {
+                return;
+            }
+            Call(requestValueChanged, text);
         }
         private void HandleRequestFieldSubmit(string _)
         {
@@ -77,11 +146,13 @@ namespace Basis.BasisUI
             if (requestOwner == null) return;
             Action cancelled = requestCancelled;
             requestOwner = null;
+            requestValueChanged = null;
             requestSubmitted = null;
             requestCancelled = null;
             TMP_InputField field = RequestField;
             if (field)
             {
+                field.onValueChanged.RemoveListener(HandleRequestFieldValueChanged);
                 field.onSubmit.RemoveListener(HandleRequestFieldSubmit);
                 if (TMPInputField == field) TMPInputField = null;
                 if (restore)

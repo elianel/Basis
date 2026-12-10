@@ -1398,6 +1398,11 @@ namespace Basis.BasisUI
         public const float CHAT_MESSAGE_DURATION_MIN = 3f;
         public const float CHAT_MESSAGE_DURATION_MAX = 60f;
 
+        /// <summary>
+        /// When true, adds a chat button on the main menu.
+        /// </summary>
+        public static BasisSettingsBinding<bool> ShowChatOnMainMenu = new("showchatonmainmenu", new BasisPlatformDefault<bool>(false));
+
         // Commented out 2026-08-04: never referenced anywhere — leftover scaffolding.
         //public static BasisSettingsBinding<bool> FalseBinding = new("falsebinding", new BasisPlatformDefault<bool>(false));
 
@@ -2735,6 +2740,7 @@ namespace Basis.BasisUI
             // Chat
             ChatDisabled.LoadBindingValue();
             ChatMessageDuration.LoadBindingValue();
+            ShowChatOnMainMenu.LoadBindingValue();
 
             // UI
             RememberMenuState.LoadBindingValue();
